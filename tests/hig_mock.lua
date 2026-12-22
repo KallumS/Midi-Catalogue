@@ -138,16 +138,20 @@ return function(ImGui)
   wrap("DrawList_AddRectFilled", nil, function(_, x1, y1, x2, y2, col)
     if col == 0x14171CFF then H.inkBars = H.inkBars + 1 end
   end)
+  -- double x, double y = GetCursorScreenPos(ctx): no two buttons in one place
+  if not has("GetCursorScreenPos") then ImGui.GetCursorScreenPos = function() return 0, #H.buttons * 40 end end
   if not has("Separator") then ImGui.Separator = function() end end
 
   ImGui.BeginMenuBar = function() H.inMenuBar = true; return true end
   ImGui.EndMenuBar = function() H.inMenuBar = false end
   ImGui.BeginMenu = function(_, label)
     if not H.inMenuBar then error("BeginMenu outside the menu bar") end
+    H.menuIn = H.menuIn or {}
+    H.menuIn[#H.menuIn + 1] = H.menuOpen or false   -- a menu inside a menu comes back to it
     H.menuOpen = label
     return true
   end
-  ImGui.EndMenu = function() H.menuOpen = nil end
+  ImGui.EndMenu = function() H.menuOpen = table.remove(H.menuIn) or nil end
   -- bool clicked = MenuItem(ctx, label, optional shortcut, optional p_selected, optional enabled)
   ImGui.MenuItem = function(_, label, shortcut, selected, enabled)
     if not H.menuOpen then error("MenuItem outside a menu") end
@@ -237,11 +241,11 @@ return function(ImGui)
     end
     ok(#H.buttons > 0 and not bad, "HIG: every button's ink is 7:1 on its fill: " .. tostring(bad))
 
-    -- Chosen is not shown by colour alone.
+    -- Chosen is shown by the button's fill, far lighter or darker than its neighbours' in every theme.
     local chosen = 0
     for i in ipairs(H.buttons) do if H.ink[i].bg == H.ACCENT then chosen = chosen + 1 end end
     ok(chosen >= 1, "HIG: something is chosen: " .. chosen)
-    eq(H.inkBars, chosen, "HIG: each chosen button carries a bar as well as the accent")
+    eq(H.inkBars, 0, "HIG: no chosen button carries a line under its label: its fill says it")
 
     -- A warning: 7:1, at the top, staying until dismissed.
     if env.warned then

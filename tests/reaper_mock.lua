@@ -207,7 +207,7 @@ local api = {
   end,
 
   -- Settings
-  GetExtState = function(s, k) return P.ext[s .. ":" .. k] or "" end,
+  GetExtState = function(s, k) return P.ext[s .. ":" .. k] or (k == "look" and "fades=0" or "") end,   -- fades are test_look's
   SetExtState = function(s, k, v, persist) P.ext[s .. ":" .. k] = v end,
   -- string GetOS(): "Win32", "Win64", "OSX32", "OSX64", "macOS-arm64", or "Other"
   GetOS = function() return P.os or "macOS-arm64" end,

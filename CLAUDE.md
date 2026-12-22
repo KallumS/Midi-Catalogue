@@ -204,7 +204,7 @@ not for words); **View → Text Size** 100-200% (Cmd+= / Cmd+- / Cmd+0),
 saved as `textSize`, the system sans-serif at 13 points; controls **28
 points tall, 12 apart** (`pushSize`, before `Begin`, popped after `End` like
 the theme); **keyboard navigation** on, its ring `#F2F4F7`; a chosen button
-also carries an **ink bar** (not colour alone); the **message at the top**
+is told by its colour (no bar under it, 0013); the **message at the top**
 until *Dismiss*. Rules for new code: every fixed size goes through `px()`,
 every button through `pick()` (never narrower than its label), every text
 colour 7:1. `tests/hig_mock.lua` - the same file in every ReaImGui repo of
@@ -299,3 +299,13 @@ latest session log says what is open.
 hash, so a release is: commit the code, then add a new `<version>` block
 pointing at that commit. Never edit an existing one. ReaPack keys a package by
 its name, so do not rename `Midi Catalogue.lua`.
+
+## Themes and fades
+
+The window is drawn in one of eleven themes, chosen in View → Theme (0013),
+and a button's colours ease. `reascripts/mc_look.lua` holds both.
+`M.set(theme)` and `M.turn(0xRRGGBB)` are the themes: colours stay written in
+the house scheme and are turned as they're used, so **every new colour goes
+through `turn`**. `KT_HOST` set by the host (Kalibre) means it does both
+itself. The code is the same in the whole family: change it everywhere or
+nowhere.

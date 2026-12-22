@@ -14,13 +14,14 @@
  *                 Needs ReaImGui, from the ReaTeam Extensions repository.
  * Author:         Kallum Shah
  * Links:          https://github.com/KallumS/Midi-Catalogue
- * Version:        1.3
+ * Version:        1.4
  * Provides:
  *   mc_theory.lua
  *   mc_orchestra.lua
  *   mc_catalogue.lua
  *   mc_midi.lua
  *   mc_place.lua
+ *   mc_look.lua
 --]]
 
 local TITLE   = "Midi Catalogue"
@@ -42,6 +43,8 @@ end
 local ImGui = dofile(imgui_path)("0.9")
 
 local HERE  = ({ reaper.get_action_context() })[2]:match("^(.*[/\\])")
+local Look = dofile(HERE .. "mc_look.lua")
+ImGui = Look.dress(ImGui)   -- every colour in the chosen theme
 local T     = dofile(HERE .. "mc_theory.lua")
 local O     = dofile(HERE .. "mc_orchestra.lua")
 local C     = dofile(HERE .. "mc_catalogue.lua").init(T, O)
@@ -209,6 +212,9 @@ end
 local SAVED = { "root", "scale", "chain", "bars", "inst", "section", "register",
                 "cat", "type", "entry", "transform", "repeats", "velocity", "density" }
 
+-- The theme and the fades, kept apart from the music's own settings.
+local function saveLook() reaper.SetExtState(SECTION, "look", Look.text(), true) end
+
 local function saveState()
   local out = {}
   for _, k in ipairs(SAVED) do out[#out + 1] = k .. "=" .. tostring(st[k]) end
@@ -217,6 +223,7 @@ local function saveState()
 end
 
 local function loadState()
+  Look.read(reaper.GetExtState(SECTION, "look"))
   -- The window's own preference, clamped by setTextSize.
   setTextSize((reaper.GetExtState(SECTION, "view") or ""):match("textSize=([%-%d%.]+)"))
   local blob = reaper.GetExtState(SECTION, "state")
@@ -284,23 +291,11 @@ local function checkWidth(label) return px(28) + px(8) + textWidth(label) end
 -- An unchosen button wears the theme's grey, a chosen one the accent. Either
 -- way the text on it goes to INK: both are far lighter than the chrome.
 local function pick(label, selected, width, exact)
-  local pushed = 1
-  if selected then
-    ImGui.PushStyleColor(ctx, ImGui.Col_Button, SELECTED)
-    ImGui.PushStyleColor(ctx, ImGui.Col_ButtonHovered, shade(SELECTED, 0.18))
-    ImGui.PushStyleColor(ctx, ImGui.Col_ButtonActive, shade(SELECTED, -0.18))
-    pushed = 4
-  end
+  if selected then Look.button(ImGui, ctx, label, SELECTED, shade(SELECTED, 0.18), shade(SELECTED, -0.18))
+  else Look.button(ImGui, ctx, label) end
   ImGui.PushStyleColor(ctx, ImGui.Col_Text, INK)
   local hit = ImGui.Button(ctx, label, fit(label, width, exact), 0)
-  ImGui.PopStyleColor(ctx, pushed)
-  -- Not colour alone: a chosen button also carries a bar under its label.
-  if selected then
-    local x1 = ImGui.GetItemRectMin(ctx)
-    local x2, y2 = ImGui.GetItemRectMax(ctx)
-    ImGui.DrawList_AddRectFilled(ImGui.GetWindowDrawList(ctx),
-                                 x1 + px(8), y2 - px(5), x2 - px(8), y2 - px(3), INK)
-  end
+  ImGui.PopStyleColor(ctx, 4)
   return hit
 end
 
@@ -795,6 +790,7 @@ local function menuBar()
     if ImGui.MenuItem(ctx, "Smaller Text", SHORTCUT_KEY .. "+-", false, ui.textSize > 1) then
       setTextSize(ui.textSize - 1)
     end
+    if Look.menu(ImGui, ctx) then saveLook() end
     ImGui.EndMenu(ctx)
   end
   -- While anything plays, a Stop in the menu bar, which never scrolls out of

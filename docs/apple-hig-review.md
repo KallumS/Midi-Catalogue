@@ -19,7 +19,7 @@ so rather than counting it as met.
 | **Typography: default size** | ReaImGui's own font. | The system's sans-serif at 13 points, the Mac's default text size. |
 | **Accessibility: control size and spacing** | Buttons 19 points tall, 8 apart. | 28 points tall (Apple's Mac default) with 12 between them. |
 | **Accessibility, Dark Mode: contrast** | Secondary text 4.7:1, warnings 3.4:1. | Every line of text is at least 7:1, the target for small text in a dark window: secondary text `#B0B6C0` (7.4:1), warnings `#FF9E96` (7.6:1). The house red is no longer used for words. |
-| **Accessibility, Color: more than colour alone** | A chosen button was shown only by being yellow. | It also has a dark bar under its label. |
+| **Accessibility, Color: more than colour alone** | A chosen button was shown only by being yellow. | It also had a dark bar under its label until 2026-12-22, when the musician chose to have it told by its colour (0013). |
 | **Layout: nothing important at the bottom of a window** | The message line came last, under Insert, Export and Audition. | It sits at the top, above step 1. |
 | **Accessibility: avoid time-boxed elements** | (Messages stayed, but could not be cleared.) | A message stays until **Dismiss**, or a newer one replaces it. |
 
@@ -95,10 +95,10 @@ the lighter menus look on a real screen.
 | Item | Guideline (paraphrased) | Verdict | Here |
 | --- | --- | --- | --- |
 | ACC-01 | Interactions should be familiar and behave the same everywhere | met | Same buttons, keys and words as the sister windows |
-| ACC-02 | Never carry information by one sense or channel only | met | Chosen buttons carry an ink bar; playing shows Stop and a playhead |
+| ACC-02 | Never carry information by one sense or channel only | by choice | A chosen button is told by its colour (0013); playing shows Stop and a playhead |
 | ACC-03 | Adapt to people: honour their system settings or let them personalise | met | Text Size in the window; system settings cannot reach it |
 | ACC-06 | Let text be enlarged to at least 200% | met | Text Size 100–200% |
-| ACC-07 | Let icons and glyphs grow too, not only words | met | +, −, ×, ticks and the ink bar are text or go through px() |
+| ACC-07 | Let icons and glyphs grow too, not only words | met | +, −, ×, and ticks are text or go through px() |
 | ACC-08 | macOS type: 13 pt by default, never below 10 pt | met | One size, 13 pt; nothing smaller |
 | ACC-09 | Thin weights need bigger sizes | met | Regular weight only |
 | ACC-10 | Minimum contrast: 4.5:1 for text up to 17 pt; 3:1 at 18 pt and above or in bold | met | Every word 7:1 |

@@ -23,3 +23,4 @@ the standing rules; this holds the decisions behind them.
 | [0010](0010-show-a-family-at-a-time.md) | Instruments and chords show a family at a time |
 | [0011](0011-the-window-follows-apples-writing-guidelines.md) | The window's text follows Apple's writing guidelines |
 | [0012](0012-apples-hig-foundations.md) | Apple's HIG Foundations are the standard for the window |
+| [0013](0013-the-window-in-eleven-themes.md) | The window in eleven themes, what changes fades, and no bar under a chosen button |
