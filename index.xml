@@ -69,6 +69,16 @@
         <source file="mc_midi.lua">https://raw.githubusercontent.com/KallumS/Midi-Catalogue/ee71cecc69f667271b054d9754f273ae8f550e6e/reascripts/mc_midi.lua</source>
         <source file="mc_place.lua">https://raw.githubusercontent.com/KallumS/Midi-Catalogue/ee71cecc69f667271b054d9754f273ae8f550e6e/reascripts/mc_place.lua</source>
       </version>
+      <version name="1.4" author="kallums" time="2026-12-22T19:47:49Z">
+        <changelog><![CDATA[Themes: View → Theme shows the window in any of Kalibre's eleven colour themes. A button's colours now ease (Fades in the same menu turns them off). No line under a chosen button: its colour says it's chosen.]]></changelog>
+        <source main="main" file="Midi Catalogue.lua">https://raw.githubusercontent.com/KallumS/Midi-Catalogue/700df419886128d9e0fe9b9734b82f2b5419d7ca/reascripts/Midi%20Catalogue.lua</source>
+        <source file="mc_theory.lua">https://raw.githubusercontent.com/KallumS/Midi-Catalogue/700df419886128d9e0fe9b9734b82f2b5419d7ca/reascripts/mc_theory.lua</source>
+        <source file="mc_orchestra.lua">https://raw.githubusercontent.com/KallumS/Midi-Catalogue/700df419886128d9e0fe9b9734b82f2b5419d7ca/reascripts/mc_orchestra.lua</source>
+        <source file="mc_catalogue.lua">https://raw.githubusercontent.com/KallumS/Midi-Catalogue/700df419886128d9e0fe9b9734b82f2b5419d7ca/reascripts/mc_catalogue.lua</source>
+        <source file="mc_midi.lua">https://raw.githubusercontent.com/KallumS/Midi-Catalogue/700df419886128d9e0fe9b9734b82f2b5419d7ca/reascripts/mc_midi.lua</source>
+        <source file="mc_place.lua">https://raw.githubusercontent.com/KallumS/Midi-Catalogue/700df419886128d9e0fe9b9734b82f2b5419d7ca/reascripts/mc_place.lua</source>
+        <source file="mc_look.lua">https://raw.githubusercontent.com/KallumS/Midi-Catalogue/700df419886128d9e0fe9b9734b82f2b5419d7ca/reascripts/mc_look.lua</source>
+      </version>
     </reapack>
 
   </category>
