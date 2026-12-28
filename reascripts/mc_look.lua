@@ -14,11 +14,11 @@
 
 local M = { theme = 0, fades = true, golds = false }
 M.HOST = rawget(_G, "KT_HOST") and true or false
-M.NAMES = { "Midnight Yellow", "Violet Lime", "Crimson Night", "Obsidian", "Porcelain", "Cobalt Flare",
+M.NAMES = { "Midnight Yellow", "Violet Lime", "Crimson Night", "Obsidian", "Silver Lagoon", "Cobalt Flare",
             "Emerald Glow", "Ember Gold", "Frostbite", "Copper Tide", "Plum Gold",
             "Pebble Lemon", "Graphite Tangerine", "Gunmetal Blue", "Slate Mint",
             "Ink Azure", "Chalk Apricot", "Concrete Green", "Steel Turquoise",
-            "Linen Meadow", "Silver Lagoon" }
+            "Linen Meadow" }
 
 -- The house greys' brightness, black to white, and each theme's grey at each,
 -- its accent first.
@@ -34,9 +34,9 @@ local THEMES = {
   { accent = 0xC9B6FF, -- Obsidian
     0x000000, 0x070609, 0x0B090E, 0x0C0B11, 0x0F0D14, 0x18161F,
     0x726C84, 0x908B9C, 0xB9B7BD, 0xE0DFE2, 0xF3F3F4, 0xFFFFFF },
-  { accent = 0xFF8FCB, light = true, -- Porcelain
-    0xFFFFFF, 0xFBF9FD, 0xF1EAF8, 0xECE2F5, 0xE8DCF2, 0xCCB8E0,
-    0x8C70A9, 0x806699, 0x503A64, 0x1F1A23, 0x0C0A0D, 0x000000 },
+  { accent = 0x58A8F8, light = true, -- Silver Lagoon
+    0xFFFFFF, 0xF5F8FC, 0xE1EBF5, 0xD5E3F1, 0xC4D8EB, 0x84ADD6,
+    0x3B76B1, 0x3B76B1, 0x22384F, 0x10151A, 0x06080A, 0x000000 },
   { accent = 0xFF8A70, -- Cobalt Flare
     0x000000, 0x080F24, 0x0D1737, 0x0F1B40, 0x12204C, 0x263972,
     0x4764BD, 0x7987AE, 0xB2B6C3, 0xDDDFE4, 0xF2F3F5, 0xFFFFFF },
@@ -82,9 +82,6 @@ local THEMES = {
   { accent = 0x78DC4A, light = true, -- Linen Meadow
     0xFFFFFF, 0xFAF9F2, 0xF5F3E9, 0xF1EEE1, 0xECE9D8, 0xB9B59F,
     0x5F7FB0, 0x5F7FB0, 0x2C3C62, 0x14161C, 0x07080A, 0x000000 },
-  { accent = 0x58A8F8, light = true, -- Silver Lagoon
-    0xFFFFFF, 0xF5F8FC, 0xE1EBF5, 0xD5E3F1, 0xC4D8EB, 0x84ADD6,
-    0x3B76B1, 0x3B76B1, 0x22384F, 0x10151A, 0x06080A, 0x000000 },
 }
 
 local floor, max, min, abs = math.floor, math.max, math.min, math.abs
@@ -163,7 +160,8 @@ function M.set(n) M.theme = max(0, min(#THEMES, floor(tonumber(n) or 0))) end
 function M.text() return ("theme=%d;fades=%d"):format(M.theme, M.fades and 1 or 0) end
 function M.read(line)
   line = tostring(line or "")
-  M.set(line:match("theme=(%d+)"))
+  local n = tonumber(line:match("theme=(%d+)"))
+  M.set(n == 20 and 4 or n)   -- Silver Lagoon, which was the last before 28 December 2026
   M.fades = line:match("fades=(%d)") ~= "0"
 end
 

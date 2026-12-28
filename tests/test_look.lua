@@ -24,9 +24,9 @@ local KALIBRE = {
   { 3, 0x23272E, 0x0F0D14 }, { 3, 0x14171C, 0x08060A }, { 3, 0xDDE1E7, 0xE0DFE2 },
   { 3, 0xA9AFBA, 0xAFADB6 }, { 3, 0x3A404A, 0x17161E }, { 3, 0xFFF200, 0xC9B5FF },
   { 3, 0xD2483F, 0xD03E35 },
-  { 4, 0x23272E, 0xE8DCF2 }, { 4, 0x14171C, 0xF8F4FB }, { 4, 0xDDE1E7, 0x1F1A23 },
-  { 4, 0xA9AFBA, 0x57446B }, { 4, 0x3A404A, 0xC9B9DD }, { 4, 0xFFF200, 0xC6006A },
-  { 4, 0xD2483F, 0xD34D45 },
+  { 4, 0x23272E, 0xC4D8EB }, { 4, 0x14171C, 0xEFF4F9 }, { 4, 0xDDE1E7, 0x10151A },
+  { 4, 0xA9AFBA, 0x2B4560 }, { 4, 0x3A404A, 0x87ACD1 }, { 4, 0xFFF200, 0x0864C0 },
+  { 4, 0xD2483F, 0xD03E34 },
   { 5, 0x23272E, 0x12204C }, { 5, 0x14171C, 0x091129 }, { 5, 0xDDE1E7, 0xDDDFE4 },
   { 5, 0xA9AFBA, 0xA5ACBD }, { 5, 0x3A404A, 0x28396C }, { 5, 0xFFF200, 0xFF8A70 },
   { 5, 0xD2483F, 0xC7382F },
@@ -72,9 +72,6 @@ local KALIBRE = {
   { 19, 0x23272E, 0xECE9D8 }, { 19, 0x14171C, 0xF8F7EF }, { 19, 0xDDE1E7, 0x14161C },
   { 19, 0xA9AFBA, 0x394B6E }, { 19, 0x3A404A, 0xB7B5A3 }, { 19, 0xFFF200, 0x337216 },
   { 19, 0xD2483F, 0xD5534A },
-  { 20, 0x23272E, 0xC4D8EB }, { 20, 0x14171C, 0xEFF4F9 }, { 20, 0xDDE1E7, 0x10151A },
-  { 20, 0xA9AFBA, 0x2B4560 }, { 20, 0x3A404A, 0x87ACD1 }, { 20, 0xFFF200, 0x0864C0 },
-  { 20, 0xD2483F, 0xD03E34 },
 }
 for _, c in ipairs(KALIBRE) do
   M.set(c[1])
@@ -100,7 +97,9 @@ ok(M.theme == 4 and M.fades == false, "the theme and the fades come back")
 M.read("")
 ok(M.theme == 0 and M.fades == true, "nothing kept: the first theme, with fades")
 M.read("theme=99;fades=1")
-ok(M.theme == 20, "a theme there isn't is the last there is")
+ok(M.theme == 19, "a theme there isn't is the last there is")
+M.read("theme=20;fades=1")
+ok(M.theme == 4 and M.NAMES[5] == "Silver Lagoon", "Silver Lagoon, kept from when it was the last, is Silver Lagoon still")
 M.set(0)
 
 -- Fades
@@ -137,15 +136,15 @@ local menu = { Separator = function() end, BeginMenu = function(_, l) items[#ite
                MenuItem = function(_, l, _, on) items[#items + 1] = (on and "!" or "") .. l; return l == click end }
 M.set(2); click = "Frostbite"
 ok(M.menu(menu, "ctx") == true and M.theme == 8, "a theme is chosen from the menu")
-ok(#items == 23 and items[1] == ">Theme" and items[4] == "!Crimson Night" and items[23] == "!Fades", "twenty-one themes and Fades, the ones in use ticked")
+ok(#items == 22 and items[1] == ">Theme" and items[4] == "!Crimson Night" and items[22] == "!Fades", "twenty themes and Fades, the ones in use ticked")
 click = "Fades"
 ok(M.menu(menu, "ctx") == true and M.fades == false, "Fades is turned off")
 items, click = {}, nil
-ok(M.menu(menu, "ctx", true) == false and #items == 22, "no Fades for a script with its own choice of movement")
+ok(M.menu(menu, "ctx", true) == false and #items == 21, "no Fades for a script with its own choice of movement")
 M.fades = true
 M.set(0)
-ok(M.items():find("^||>Theme|!Midnight Yellow|") and M.items():find("|<Silver Lagoon|!Fades$"), "the same as text, for a gfx menu")
-ok(M.took(7, 5) and M.theme == 2 and M.took(26, 5) and M.fades == false and not M.took(27, 5) and not M.took(4, 5), "and what was chosen")
+ok(M.items():find("^||>Theme|!Midnight Yellow|") and M.items():find("|<Linen Meadow|!Fades$"), "the same as text, for a gfx menu")
+ok(M.took(7, 5) and M.theme == 2 and M.took(25, 5) and M.fades == false and not M.took(26, 5) and not M.took(4, 5), "and what was chosen")
 M.fades = true
 
 -- gfx windows: what was shown is laid over what is, and goes
