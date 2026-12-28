@@ -286,9 +286,9 @@ Lua: `apt-get install -y lua5.4` (or `tools/run_lua.py` runs through lupa).
 
 ## Where it stands
 
-Version 1.3 (the final HIG sweep, 0012) and 1.2 (Apple's HIG Foundations) on `ccr-f2d9adc9-lanc9o`, built on
-1.1.1 (the wording, on `claude/adoring-feynman-bihxp2`);
-1.1 is on `main`. Version 1.0 was
+Version 1.6, on `main` and in the index: 1.1.1 was the wording, 1.2 Apple's
+HIG Foundations, 1.3 the final HIG sweep (0012), 1.4 Kalibre's themes and
+fades (0013, 22 December 2026), 1.6 its twenty themes (28 December). Version 1.0 was
 tried in REAPER by the user ("GUI works well but is very busy"); 1.1's window
 (chord chain, instrument families) has only been run against the mocks. The
 latest session log says what is open.
