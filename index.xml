@@ -89,6 +89,16 @@
         <source file="mc_place.lua">https://raw.githubusercontent.com/KallumS/Midi-Catalogue/019106ae5033047e824268a4be7739a1cf311c49/reascripts/mc_place.lua</source>
         <source file="mc_look.lua">https://raw.githubusercontent.com/KallumS/Midi-Catalogue/019106ae5033047e824268a4be7739a1cf311c49/reascripts/mc_look.lua</source>
       </version>
+      <version name="1.6" author="kallums" time="2026-12-28T19:32:29Z">
+        <changelog><![CDATA[Twenty themes to choose from now: Porcelain is gone. Whichever other theme you use stays as it is.]]></changelog>
+        <source main="main" file="Midi Catalogue.lua">https://raw.githubusercontent.com/KallumS/Midi-Catalogue/883f3658d5b4885560069a7a7a27b5150d524cd1/reascripts/Midi%20Catalogue.lua</source>
+        <source file="mc_theory.lua">https://raw.githubusercontent.com/KallumS/Midi-Catalogue/883f3658d5b4885560069a7a7a27b5150d524cd1/reascripts/mc_theory.lua</source>
+        <source file="mc_orchestra.lua">https://raw.githubusercontent.com/KallumS/Midi-Catalogue/883f3658d5b4885560069a7a7a27b5150d524cd1/reascripts/mc_orchestra.lua</source>
+        <source file="mc_catalogue.lua">https://raw.githubusercontent.com/KallumS/Midi-Catalogue/883f3658d5b4885560069a7a7a27b5150d524cd1/reascripts/mc_catalogue.lua</source>
+        <source file="mc_midi.lua">https://raw.githubusercontent.com/KallumS/Midi-Catalogue/883f3658d5b4885560069a7a7a27b5150d524cd1/reascripts/mc_midi.lua</source>
+        <source file="mc_place.lua">https://raw.githubusercontent.com/KallumS/Midi-Catalogue/883f3658d5b4885560069a7a7a27b5150d524cd1/reascripts/mc_place.lua</source>
+        <source file="mc_look.lua">https://raw.githubusercontent.com/KallumS/Midi-Catalogue/883f3658d5b4885560069a7a7a27b5150d524cd1/reascripts/mc_look.lua</source>
+      </version>
     </reapack>
 
   </category>
