@@ -199,10 +199,13 @@ The window follows Apple's design guidelines for Mac apps
 - **View → Text Size** makes everything bigger, up to twice the size: 100%,
   125%, 150% or 200%. **Cmd+=** and **Cmd+-** (Ctrl on Windows) do the same,
   and **Cmd+0** goes back to 100%. It remembers your choice.
-- **View → Theme**: the window in any of Kalibre's eleven colour themes:
+- **View → Theme**: the window in any of Kalibre's twenty-one colour themes:
   Midnight Yellow (as it always was), Violet Lime, Crimson Night, Obsidian,
-  Porcelain (the light one), Cobalt Flare, Emerald Glow, Ember Gold,
-  Frostbite, Copper Tide and Plum Gold.
+  Porcelain, Cobalt Flare, Emerald Glow, Ember Gold, Frostbite, Copper Tide,
+  Plum Gold, Pebble Lemon, Graphite Tangerine, Gunmetal Blue, Slate Mint, Ink
+  Azure, Chalk Apricot, Concrete Green, Steel Turquoise, Linen Meadow and
+  Silver Lagoon. Porcelain, Pebble Lemon, Chalk Apricot, Concrete Green, Linen
+  Meadow and Silver Lagoon are the light ones.
 - A button's colours pass from one to the other when it's chosen or pointed
   at, instead of jumping. **Fades** in the same menu turns them off.
 - **The keyboard alone works.** Press **Tab** or an arrow key and a white
