@@ -28,7 +28,7 @@ the add-on): the device runs on Max 9's JavaScript engine (`[v8ui]`).
 | The list | The catalogue for these settings: up to forty-eight entries, each with what it is for. Click one to hear it on the track's instrument. |
 | **New Ideas** | Asks again, with a new number. |
 | **Play** | Plays the chosen result again, or stops it. |
-| **Insert** | Puts the chosen result where the button beside it says: **New Clip** (the first free slot on this track, from the selected scene down), **Arrangement** (at the insert marker; Live 12.2 or later) or **This Clip** (in place of the notes of the clip open in Detail View). A result with several parts puts the first on this track and each of the others on a new MIDI track beside it, named for the part. One undo step. |
+| **Insert** | Puts the chosen result where the button beside it says: **New Clip** (the first free slot on this track, from the selected scene down), **Arrangement** (at the insert marker; Live 12.2 or later) or **This Clip** (in place of the notes in the loop of the clip open in Detail View). A result with several parts puts the first on this track and each of the others on a new MIDI track beside it, named for the part. One undo step. **This Clip** leaves muted notes and notes outside the loop as they are. If Live refuses any part of an insert, all of it is taken back and the status line says so. |
 
 The settings and the key are saved with the Live set.
 
